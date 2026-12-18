@@ -218,4 +218,21 @@ export const adminApi = {
   configSave: (data) => request.post('/biz/config/admin/save', data)
 }
 
+// 黄金投资预测
+export const goldApi = {
+  overview: () => request.get('/biz/gold/overview'),
+  setting: () => request.get('/biz/gold/setting'),
+  saveSetting: (data) => request.post('/biz/gold/setting', data),
+  prices: (params) => request.get('/biz/gold/prices', { params }),
+  latest: () => request.get('/biz/gold/latest'),
+  sync: () => request.post('/biz/gold/sync'),
+  flows: (limit = 5000) => request.get('/biz/gold/flows', { params: { limit } }),
+  addFlow: (data) => request.post('/biz/gold/flows', data),
+  updateFlow: (id, data) => request.put(`/biz/gold/flows/${id}`, data),
+  clearFlow: (id) => request.delete(`/biz/gold/flows/${id}`),
+  trades: (limit = 200) => request.get('/biz/gold/trades', { params: { limit } }),
+  replay: () => request.post('/biz/gold/replay'),
+  buy: (buyMode) => request.post('/biz/gold/buy', { buyMode })
+}
+
 export default request

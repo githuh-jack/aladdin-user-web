@@ -26,6 +26,7 @@ const routes = [
       { path: 'diary', name: 'Diary', component: () => import('@/views/Diary.vue'), meta: { guest: true } },
       { path: 'diary/write', name: 'DiaryWrite', component: () => import('@/views/DiaryWrite.vue') },
       { path: 'shop', name: 'Shop', component: () => import('@/views/Shop.vue') },
+      { path: 'gold', name: 'GoldPanel', component: () => import('@/views/GoldPanel.vue') },
       { path: 'feedback', name: 'Feedback', component: () => import('@/views/Feedback.vue') },
       { path: 'profile', name: 'Profile', component: () => import('@/views/Profile.vue') },
       { path: 'admin/letters', name: 'AdminLetters', component: () => import('@/views/admin/Letters.vue'), meta: { requiresAdmin: true } },
