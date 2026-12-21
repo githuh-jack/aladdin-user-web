@@ -29,6 +29,9 @@
       <div class="entry" @click="$router.push('/diary/write')">
         <span class="entry-icon">📖</span><span>日记</span>
       </div>
+      <div class="entry" @click="$router.push('/gold')">
+        <span class="entry-icon">🪙</span><span>黄金投资</span>
+      </div>
     </div>
 
     <!-- 信件广场(游客与登录用户均可浏览) -->

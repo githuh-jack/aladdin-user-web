@@ -122,6 +122,7 @@ const navMenus = [
   { path: '/home', title: '首页' },
   { path: '/letters', title: '信件' },
   { path: '/diary', title: '日记' },
+  { path: '/gold', title: '黄金投资' },
   { path: '/shop', title: '商店' }
 ]
 
