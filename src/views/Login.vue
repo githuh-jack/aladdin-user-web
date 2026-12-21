@@ -208,24 +208,6 @@ const rules = {
 const handleLogin = async () => {
   await formRef.value.validate(async (valid) => {
     if (!valid) return
-    // TODO 临时放行（开发调试用）：admin/00000 前端直通，上线前移除
-    if (form.username === 'admin' && (form.password === '00000' || form.password === '000000')) {
-      loading.value = true
-      try {
-        // 优先走后端真实登录（后端已放行 admin/000000），拿到真实token功能全可用
-        await userStore.login({ username: 'admin', password: '000000' })
-        ElMessage.success('登录成功')
-        goAfterLogin()
-      } catch (e) {
-        // 后端不可用时本地直通，仅能浏览页面
-        userStore.devLogin()
-        ElMessage.success('登录成功（本地直通模式）')
-        goAfterLogin()
-      } finally {
-        loading.value = false
-      }
-      return
-    }
     loading.value = true
     try {
       await userStore.login(form)

@@ -33,19 +33,6 @@ export const useUserStore = defineStore('user', {
     async register(form) {
       return authApi.register(form)
     },
-    // TODO 临时放行（开发调试用）：admin 本地直通，上线前移除
-    devLogin() {
-      this.token = 'dev-admin-token'
-      this.userId = '1'
-      this.username = 'admin'
-      this.realName = '超级管理员'
-      this.roles = ['admin']
-      localStorage.setItem('token', this.token)
-      localStorage.setItem('userId', this.userId)
-      localStorage.setItem('username', this.username)
-      localStorage.setItem('realName', this.realName)
-      localStorage.setItem('roles', JSON.stringify(this.roles))
-    },
     async fetchUserInfo() {
       try {
         const res = await authApi.userDetail()
